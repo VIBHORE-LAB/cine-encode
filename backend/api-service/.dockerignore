@@ -1,0 +1,7 @@
+# Keep API Docker builds small and deterministic.
+
+node_modules
+npm-debug.log
+uploads
+.env
+.DS_Store
