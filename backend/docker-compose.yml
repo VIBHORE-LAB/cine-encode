@@ -68,7 +68,7 @@ services:
 
   api-service:
     build:
-      context: ./api-service
+      context: .
       dockerfile: Dockerfile
     container_name: cineencode-api
     restart: unless-stopped
@@ -83,7 +83,7 @@ services:
     ports:
       - "${API_PORT:-3001}:3001"
     volumes:
-      - ./api-service/src:/app/src
+      - ./src:/app/src
       - api-uploads:/app/uploads
     depends_on:
       postgres:
@@ -100,38 +100,11 @@ services:
     networks:
       - cineencode
 
-  worker-service:
-    build:
-      context: ./worker-service
-      dockerfile: Dockerfile
-    container_name: cineencode-worker
-    restart: unless-stopped
-    env_file:
-      - ../env.example
-    environment:
-      NODE_ENV: development
-      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-cineencode}
-      REDIS_URL: redis://redis:6379
-      KAFKA_BROKER: kafka:9092
-    volumes:
-      - ./worker-service/src:/app/src
-      - worker-tmp:/app/tmp
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-      kafka:
-        condition: service_healthy
-    networks:
-      - cineencode
-
 volumes:
   postgres-data:
   redis-data:
   kafka-data:
   api-uploads:
-  worker-tmp:
 
 networks:
   cineencode:

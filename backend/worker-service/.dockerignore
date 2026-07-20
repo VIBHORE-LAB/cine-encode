@@ -1,7 +1,0 @@
-# Keep worker Docker builds small and deterministic.
-
-node_modules
-npm-debug.log
-tmp
-.env
-.DS_Store

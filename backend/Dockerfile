@@ -1,5 +1,5 @@
 # API service image.
-# Installs Node dependencies and runs Fastify in watch mode for local compose usage.
+# Installs Node dependencies and runs Express in watch mode for local compose usage.
 
 FROM node:20-alpine
 
