@@ -19,8 +19,10 @@
     "install:workspaces": "npm install --workspaces"
   },
   "dependencies": {
+    "cloudinary": "^2.10.0",
     "ffmpeg-static": "^5.3.0",
     "ffprobe-static": "^3.1.0",
+    "multer": "^2.2.0",
     "sequelize": "^6.37.8"
   }
 }

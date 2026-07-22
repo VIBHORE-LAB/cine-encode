@@ -1,11 +1,11 @@
-// Express application factory.
-// Middleware and routes are registered here.
 
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import type { AppInstance } from "./types/app-instance.js";
 import { registerHealthRoutes } from "./routes/health.routes.js";
+import { router as uploadsRouter } from "./routes/uploads.routes.js";
+import { router as jobsRouter } from "./routes/jobs.routes.js";
 
 export const buildApp = (): AppInstance => {
   const app = express();
@@ -15,8 +15,10 @@ export const buildApp = (): AppInstance => {
   app.use(express.json());
   app.use(express.urlencoded({ extended: true }));
 
+  // Register routes
   registerHealthRoutes(app);
+  app.use("/api/v1/uploads", uploadsRouter);
+  app.use("/api/v1/jobs", jobsRouter);
 
   return app;
 };
-

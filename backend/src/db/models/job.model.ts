@@ -2,7 +2,7 @@ import { DataTypes, Model, Optional } from "sequelize";
 import { sequelize } from "../sequelize.js";
 export interface JobAttributes {
     id: string;
-    originalFileName: string;
+    originalFilename: string;
     originalUrl: string;
     targetResolution: string;
     preset: string;
@@ -22,7 +22,7 @@ export type JobCreationAttributes = Optional<
 >;
 export class Job extends Model<JobAttributes, JobCreationAttributes> implements JobAttributes {
   public declare id: string;
-  public declare originalFileName: string;
+  public declare originalFilename: string;
   public declare originalUrl: string;
   public declare targetResolution: string;
   public declare preset: string;
@@ -42,7 +42,7 @@ Job.init({
         primaryKey: true,
         defaultValue: DataTypes.UUIDV4,
     },
-    originalFileName: {
+    originalFilename: {
         type: DataTypes.STRING,
         allowNull: false,
     },
