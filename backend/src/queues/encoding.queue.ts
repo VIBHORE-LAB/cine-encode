@@ -9,7 +9,7 @@ export const encodingQueue = new Queue("encoding",{
             type:"exponential",
             delay: 5000
         },
-        removeOnComplete: true,
+        removeOnComplete: false,
         removeOnFail: false,
     }
 })
@@ -19,6 +19,6 @@ export const addEncodingJob = async (jobId: string, originalUrl: string): Promis
   await encodingQueue.add(
     "encode",
     { jobId, originalUrl },
-    { jobId } // Ensure unique job processing per ID
+    { jobId }
   );
 };

@@ -16,13 +16,13 @@ export const handleUpload = async (req: Request, res: Response): Promise<void> =
     const localPath = req.file.path;
     const originalFilename = req.file.originalname;
 
-    // 1. Upload video asset to Cloudinary
+
     const cloudinaryResult = await cloudinaryService.uploadVideo(localPath);
 
-    // 2. Cleanup temporary local file asynchronously
+
     await cloudinaryService.deleteLocalFile(localPath);
 
-    // 3. Return upload details to client
+
     res.status(200).json({
       success: true,
       data: {

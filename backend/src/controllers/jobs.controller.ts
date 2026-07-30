@@ -38,7 +38,7 @@ export const createJob = async (req: Request, res: Response): Promise<void> => {
   }
 };
 
-export const getJob = async (req: Request, res: Response): Promise<void> => {
+export const getJob = async (req: Request<{ id: string }>, res: Response): Promise<void> => {
   try {
     const { id } = req.params;
     const job = await jobsService.getJobById(id);

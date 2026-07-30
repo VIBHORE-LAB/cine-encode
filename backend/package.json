@@ -16,6 +16,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
+    "@bull-board/api": "^8.4.0",
+    "@bull-board/express": "^8.4.0",
     "@langchain/core": "^0.3.26",
     "bullmq": "^5.34.1",
     "cloudinary": "^2.5.1",
